@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopHub - Premium E-commerce Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span>ShopHub</span>
+                </div>
+                
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="Search for products, brands and more..." class="form-control">
+                    <button class="btn-search"><i class="fas fa-search"></i></button>
+                </div>
+                
+                <div class="header-actions">
+                    <div class="user-menu">
+                        <button class="btn btn-ghost" id="login-btn">
+                            <i class="fas fa-user"></i> Login
+                        </button>
+                        <div class="user-dropdown hidden" id="user-dropdown">
+                            <a href="#" id="profile-link">Profile</a>
+                            <a href="#" id="orders-link">Orders</a>
+                            <a href="#" id="logout-btn">Logout</a>
+                        </div>
+                    </div>
+                    <button class="cart-btn" id="cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cart-count">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-list">
+                <li><a href="#" data-page="home">Home</a></li>
+                <li class="dropdown">
+                    <a href="#" data-page="electronics">Electronics <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="#" data-category="11">Smartphones</a>
+                        <a href="#" data-category="12">Laptops</a>
+                        <a href="#" data-category="13">Headphones</a>
+                        <a href="#" data-category="14">Cameras</a>
+                        <a href="#" data-category="15">Tablets</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="#" data-page="fashion">Fashion <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="#" data-category="21">Men's Clothing</a>
+                        <a href="#" data-category="22">Women's Clothing</a>
+                        <a href="#" data-category="23">Footwear</a>
+                        <a href="#" data-category="24">Accessories</a>
+                        <a href="#" data-category="25">Watches</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="#" data-page="home-kitchen">Home & Kitchen <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="#" data-category="31">Furniture</a>
+                        <a href="#" data-category="32">Kitchen Appliances</a>
+                        <a href="#" data-category="33">Home Decor</a>
+                        <a href="#" data-category="34">Bedding</a>
+                    </div>
+                </li>
+                <li><a href="#" data-page="sports">Sports & Fitness</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <div class="page active" id="home-page">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="container">
+                    <div class="hero-content">
+                        <h1>Discover Amazing Products</h1>
+                        <p>Shop the latest trends with unbeatable prices and fast delivery</p>
+                        <button class="btn btn--primary btn--lg" id="shop-now-btn">Shop Now</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Categories Section -->
+            <section class="categories">
+                <div class="container">
+                    <h2>Shop by Category</h2>
+                    <div class="category-grid" id="category-grid">
+                        <!-- Categories will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Products -->
+            <section class="featured-products">
+                <div class="container">
+                    <h2>Featured Products</h2>
+                    <div class="product-grid" id="featured-products-grid">
+                        <!-- Featured products will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Products Page -->
+        <div class="page" id="products-page">
+            <div class="container">
+                <div class="products-layout">
+                    <!-- Filters Sidebar -->
+                    <aside class="filters-sidebar">
+                        <div class="filter-section">
+                            <h3>Filters</h3>
+                            <button class="btn btn--outline btn--sm" id="clear-filters">Clear All</button>
+                        </div>
+                        
+                        <div class="filter-section">
+                            <h4>Price Range</h4>
+                            <div class="price-inputs">
+                                <input type="number" id="min-price" placeholder="Min" class="form-control">
+                                <input type="number" id="max-price" placeholder="Max" class="form-control">
+                            </div>
+                        </div>
+
+                        <div class="filter-section">
+                            <h4>Brand</h4>
+                            <div class="filter-options" id="brand-filters">
+                                <!-- Brand filters will be populated by JavaScript -->
+                            </div>
+                        </div>
+
+                        <div class="filter-section">
+                            <h4>Rating</h4>
+                            <div class="filter-options">
+                                <label><input type="checkbox" value="4"> 4★ & above</label>
+                                <label><input type="checkbox" value="3"> 3★ & above</label>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <!-- Products Grid -->
+                    <div class="products-main">
+                        <div class="products-header">
+                            <div class="results-info">
+                                <span id="results-count">Showing all products</span>
+                            </div>
+                            <div class="sort-controls">
+                                <select class="form-control" id="sort-select">
+                                    <option value="featured">Sort by: Featured</option>
+                                    <option value="price-low">Price: Low to High</option>
+                                    <option value="price-high">Price: High to Low</option>
+                                    <option value="rating">Customer Rating</option>
+                                    <option value="newest">Newest First</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="product-grid" id="products-grid">
+                            <!-- Products will be populated by JavaScript -->
+                        </div>
+                        
+                        <div class="pagination" id="pagination">
+                            <!-- Pagination will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Detail Page -->
+        <div class="page" id="product-detail-page">
+            <div class="container">
+                <div class="product-detail" id="product-detail-content">
+                    <!-- Product details will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Cart Page -->
+        <div class="page" id="cart-page">
+            <div class="container">
+                <h2>Shopping Cart</h2>
+                <div class="cart-layout">
+                    <div class="cart-items" id="cart-items">
+                        <!-- Cart items will be populated by JavaScript -->
+                    </div>
+                    <div class="cart-summary" id="cart-summary">
+                        <!-- Cart summary will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Checkout Page -->
+        <div class="page" id="checkout-page">
+            <div class="container">
+                <div class="checkout-layout">
+                    <div class="checkout-form">
+                        <h2>Checkout</h2>
+                        
+                        <div class="checkout-section">
+                            <h3>Shipping Information</h3>
+                            <form id="checkout-form">
+                                <div class="form-group">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" id="shipping-name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="shipping-email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Phone</label>
+                                    <input type="tel" class="form-control" id="shipping-phone" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Address</label>
+                                    <input type="text" class="form-control" id="shipping-address" required>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">City</label>
+                                        <input type="text" class="form-control" id="shipping-city" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">ZIP Code</label>
+                                        <input type="text" class="form-control" id="shipping-zip" required>
+                                    </div>
+                                </div>
+                                
+                                <h3>Payment Method</h3>
+                                <div class="payment-methods">
+                                    <label class="payment-method">
+                                        <input type="radio" name="payment" value="razorpay" checked>
+                                        <span class="payment-label">
+                                            <i class="fas fa-credit-card"></i>
+                                            Razorpay (Credit/Debit Card, UPI, Net Banking)
+                                        </span>
+                                    </label>
+                                    <label class="payment-method">
+                                        <input type="radio" name="payment" value="stripe">
+                                        <span class="payment-label">
+                                            <i class="fab fa-stripe"></i>
+                                            Stripe (International Cards)
+                                        </span>
+                                    </label>
+                                    <label class="payment-method">
+                                        <input type="radio" name="payment" value="cod">
+                                        <span class="payment-label">
+                                            <i class="fas fa-money-bill"></i>
+                                            Cash on Delivery
+                                        </span>
+                                    </label>
+                                </div>
+                                
+                                <button type="submit" class="btn btn--primary btn--full-width btn--lg">Place Order</button>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <div class="order-summary" id="checkout-summary">
+                        <!-- Order summary will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Page -->
+        <div class="page" id="profile-page">
+            <div class="container">
+                <div class="profile-layout">
+                    <aside class="profile-sidebar">
+                        <div class="profile-menu">
+                            <a href="#" class="profile-menu-item active" data-section="profile">Profile</a>
+                            <a href="#" class="profile-menu-item" data-section="orders">My Orders</a>
+                            <a href="#" class="profile-menu-item" data-section="addresses">Addresses</a>
+                        </div>
+                    </aside>
+                    
+                    <div class="profile-content">
+                        <div class="profile-section active" id="profile-section">
+                            <h2>My Profile</h2>
+                            <form id="profile-form">
+                                <div class="form-group">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" id="profile-name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="profile-email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Phone</label>
+                                    <input type="tel" class="form-control" id="profile-phone">
+                                </div>
+                                <button type="submit" class="btn btn--primary">Update Profile</button>
+                            </form>
+                        </div>
+                        
+                        <div class="profile-section" id="orders-section">
+                            <h2>My Orders</h2>
+                            <div id="user-orders">
+                                <!-- User orders will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div class="page" id="admin-page">
+            <div class="container">
+                <div class="admin-layout">
+                    <aside class="admin-sidebar">
+                        <h3>Admin Panel</h3>
+                        <div class="admin-menu">
+                            <a href="#" class="admin-menu-item active" data-section="dashboard">Dashboard</a>
+                            <a href="#" class="admin-menu-item" data-section="products">Products</a>
+                            <a href="#" class="admin-menu-item" data-section="orders">Orders</a>
+                            <a href="#" class="admin-menu-item" data-section="users">Users</a>
+                        </div>
+                    </aside>
+                    
+                    <div class="admin-content">
+                        <!-- Dashboard -->
+                        <div class="admin-section active" id="dashboard-section">
+                            <h2>Dashboard</h2>
+                            <div class="dashboard-stats">
+                                <div class="stat-card">
+                                    <h3 id="total-orders">0</h3>
+                                    <p>Total Orders</p>
+                                </div>
+                                <div class="stat-card">
+                                    <h3 id="total-revenue">$0</h3>
+                                    <p>Total Revenue</p>
+                                </div>
+                                <div class="stat-card">
+                                    <h3 id="total-products">0</h3>
+                                    <p>Total Products</p>
+                                </div>
+                                <div class="stat-card">
+                                    <h3 id="total-users">0</h3>
+                                    <p>Total Users</p>
+                                </div>
+                            </div>
+                            
+                            <div class="chart-container" style="position: relative; height: 400px;">
+                                <canvas id="sales-chart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <!-- Products Management -->
+                        <div class="admin-section" id="products-section">
+                            <div class="section-header">
+                                <h2>Product Management</h2>
+                                <button class="btn btn--primary" id="add-product-btn">Add Product</button>
+                            </div>
+                            <div id="admin-products-table">
+                                <!-- Products table will be populated by JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <!-- Orders Management -->
+                        <div class="admin-section" id="admin-orders-section">
+                            <h2>Order Management</h2>
+                            <div id="admin-orders-table">
+                                <!-- Orders table will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Login Modal -->
+    <div class="modal hidden" id="login-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Login to ShopHub</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="login-form">
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" id="login-email" value="customer@demo.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" id="login-password" value="customer123" required>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width">Login</button>
+                </form>
+                <div class="auth-links">
+                    <a href="#" id="show-register">Don't have an account? Register</a>
+                </div>
+                <div class="demo-credentials">
+                    <p><strong>Demo Credentials:</strong></p>
+                    <p>Customer: customer@demo.com / customer123</p>
+                    <p>Admin: admin@demo.com / admin123</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal hidden" id="register-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create Account</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="register-form">
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="register-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" id="register-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Phone</label>
+                        <input type="tel" class="form-control" id="register-phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" id="register-password" required>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width">Register</button>
+                </form>
+                <div class="auth-links">
+                    <a href="#" id="show-login">Already have an account? Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- OTP Verification Modal -->
+    <div class="modal hidden" id="otp-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Verify OTP</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Enter the OTP sent to your email (Demo OTP: 123456)</p>
+                <form id="otp-form">
+                    <div class="form-group">
+                        <label class="form-label">OTP</label>
+                        <input type="text" class="form-control" id="otp-input" placeholder="123456" maxlength="6" required>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width">Verify OTP</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast hidden" id="toast">
+        <div class="toast-content">
+            <span id="toast-message"></span>
+            <button class="toast-close">&times;</button>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div class="loading-spinner hidden" id="loading-spinner">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About ShopHub</h4>
+                    <p>Your premium destination for quality products at unbeatable prices.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Customer Service</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Order Tracking</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-phone"></i> +1-234-567-8900</p>
+                    <p><i class="fas fa-envelope"></i> support@shophub.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Commerce Street, NY</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ShopHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
